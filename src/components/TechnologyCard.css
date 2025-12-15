@@ -1,0 +1,160 @@
+.technology-card {
+  background: white;
+  border-radius: 10px;
+  padding: 25px;
+  margin: 20px 0;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.technology-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 15px;
+}
+
+.card-header h3 {
+  margin: 0;
+  font-size: 1.4rem;
+  color: #2c3e50;
+  flex: 1;
+}
+
+.status-badge {
+  display: inline-block;
+  color: white;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+  min-width: 120px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.description {
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.notes-section {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 15px;
+  margin-top: 15px;
+  border: 1px solid #e9ecef;
+}
+
+.notes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.notes-header h4 {
+  margin: 0;
+  color: #495057;
+  font-size: 1rem;
+}
+
+.btn-edit-notes, .btn-save-notes {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 5px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-edit-notes {
+  background: #e3f2fd;
+  color: #1565c0;
+}
+
+.btn-edit-notes:hover {
+  background: #bbdefb;
+}
+
+.btn-save-notes {
+  background: #c8e6c9;
+  color: #2e7d32;
+}
+
+.btn-save-notes:hover {
+  background: #a5d6a7;
+}
+
+.notes-input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  resize: vertical;
+  margin-bottom: 10px;
+}
+
+.notes-input:focus {
+  outline: none;
+  border-color: #4CAF50;
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+}
+
+.notes-display {
+  min-height: 60px;
+}
+
+.notes-content {
+  background: white;
+  padding: 12px;
+  border-radius: 6px;
+  border-left: 3px solid #4CAF50;
+  margin: 0;
+  line-height: 1.5;
+  color: #333;
+}
+
+.notes-placeholder {
+  color: #6c757d;
+  font-style: italic;
+  text-align: center;
+  padding: 15px;
+  background: white;
+  border-radius: 6px;
+  border: 1px dashed #adb5bd;
+}
+
+.notes-hint {
+  font-size: 0.8rem;
+  color: #6c757d;
+  text-align: right;
+  margin-top: 8px;
+}
+
+.card-footer {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px dashed #dee2e6;
+}
+
+.hint {
+  font-size: 0.85rem;
+  color: #6c757d;
+  opacity: 0.8;
+}
+
+.technology-card:hover .hint {
+  opacity: 1;
+}
