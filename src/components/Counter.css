@@ -1,0 +1,90 @@
+/* Counter.css */
+.counter {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  border: 2px solid #e0e0e0;
+}
+
+.counter h2 {
+  color: #2c3e50;
+  margin-bottom: 20px;
+  font-size: 1.5rem;
+}
+
+.counter-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.counter .btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 100px;
+}
+
+.btn-decrement {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+  color: white;
+}
+
+.btn-reset {
+  background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%);
+  color: white;
+}
+
+.btn-increment {
+  background: linear-gradient(135deg, #1dd1a1 0%, #10ac84 100%);
+  color: white;
+}
+
+.btn-decrement:hover {
+  background: linear-gradient(135deg, #ff5252 0%, #e74c3c 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+}
+
+.btn-reset:hover {
+  background: linear-gradient(135deg, #7f8c8d 0%, #6c7b7d 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(127, 140, 141, 0.3);
+}
+
+.btn-increment:hover {
+  background: linear-gradient(135deg, #10ac84 0%, #0d8c6b 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(16, 172, 132, 0.3);
+}
+
+.counter p {
+  font-size: 1.1rem;
+  color: #555;
+  margin-top: 15px;
+}
+
+.counter strong {
+  color: #2c3e50;
+  font-size: 1.3rem;
+}
+
+@media (max-width: 480px) {
+  .counter-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .counter .btn {
+    width: 100%;
+    max-width: 200px;
+  }
+}

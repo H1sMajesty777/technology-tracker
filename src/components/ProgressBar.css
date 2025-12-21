@@ -1,0 +1,203 @@
+/* ProgressBar.css */
+.progress-bar-component {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+  border: 2px solid #e9ecef;
+}
+
+/* Заголовок */
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.progress-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #2c3e50;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.progress-icon {
+  font-size: 1.3rem;
+}
+
+.progress-percentage {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #2c3e50;
+  font-family: 'Courier New', monospace;
+}
+
+/* Прогресс-бар */
+.progress-bar-outer {
+  position: relative;
+  background: #e9ecef;
+  overflow: hidden;
+  margin-bottom: 15px;
+}
+
+.progress-bar-inner {
+  height: 100%;
+  transition: width 0.5s ease-in-out;
+  position: relative;
+  z-index: 2;
+}
+
+.progress-bar-inner.animated {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.8; }
+  100% { opacity: 1; }
+}
+
+/* Маркеры */
+.progress-markers {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+}
+
+.progress-marker {
+  position: absolute;
+  width: 2px;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.5);
+  transform: translateX(-50%);
+}
+
+/* Информация о прогрессе */
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.progress-stats {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stat-label {
+  color: #6c757d;
+  font-size: 0.9rem;
+}
+
+.stat-value {
+  color: #2c3e50;
+  font-size: 1.1rem;
+  font-weight: 600;
+  font-family: 'Courier New', monospace;
+}
+
+/* Этапы */
+.progress-stages {
+  display: flex;
+  gap: 20px;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.stage-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #e9ecef;
+  border: 2px solid #dee2e6;
+  transition: all 0.3s ease;
+}
+
+.stage.completed .stage-dot {
+  background: #667eea;
+  border-color: #667eea;
+  transform: scale(1.2);
+}
+
+.stage-label {
+  font-size: 0.8rem;
+  color: #6c757d;
+  font-weight: 500;
+}
+
+/* Статус */
+.progress-status {
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: 500;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.status-default {
+  background: rgba(102, 126, 234, 0.1);
+  color: #667eea;
+  border: 2px solid #667eea;
+}
+
+.status-success {
+  background: rgba(29, 209, 161, 0.1);
+  color: #10ac84;
+  border: 2px solid #1dd1a1;
+}
+
+.status-warning {
+  background: rgba(255, 159, 67, 0.1);
+  color: #ff9f43;
+  border: 2px solid #ff9f43;
+}
+
+.status-danger {
+  background: rgba(255, 107, 107, 0.1);
+  color: #ee5a52;
+  border: 2px solid #ff6b6b;
+}
+
+.status-info {
+  background: rgba(0, 210, 211, 0.1);
+  color: #00d2d3;
+  border: 2px solid #00d2d3;
+}
+
+@media (max-width: 768px) {
+  .progress-bar-component {
+    padding: 20px;
+  }
+  
+  .progress-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .progress-info {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .progress-stages {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

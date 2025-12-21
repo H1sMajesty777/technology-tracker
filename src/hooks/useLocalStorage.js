@@ -1,28 +1,69 @@
-// src/hooks/useLocalStorage.js
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react'
 
 function useLocalStorage(key, initialValue) {
   const [storedValue, setStoredValue] = useState(() => {
     try {
-      const item = window.localStorage.getItem(key);
-      return item ? JSON.parse(item) : initialValue;
+      const item = window.localStorage.getItem(key)
+      return item ? JSON.parse(item) : initialValue
     } catch (error) {
-      console.error('Ошибка чтения из localStorage:', error);
-      return initialValue;
+      console.error(`Error reading localStorage key "${key}":`, error)
+      return initialValue
     }
-  });
+  })
 
   const setValue = (value) => {
     try {
-      const valueToStore = value instanceof Function ? value(storedValue) : value;
-      setStoredValue(valueToStore);
-      window.localStorage.setItem(key, JSON.stringify(valueToStore));
+      const valueToStore = value instanceof Function ? value(storedValue) : value
+      setStoredValue(valueToStore)
+      window.localStorage.setItem(key, JSON.stringify(valueToStore))
     } catch (error) {
-      console.error('Ошибка записи в localStorage:', error);
+      console.error(`Error setting localStorage key "${key}":`, error)
     }
-  };
+  }
 
-  return [storedValue, setValue];
+  const removeValue = () => {
+    try {
+      window.localStorage.removeItem(key)
+      setStoredValue(initialValue)
+    } catch (error) {
+      console.error(`Error removing localStorage key "${key}":`, error)
+    }
+  }
+
+  const clearAll = () => {
+    try {
+      window.localStorage.clear()
+      setStoredValue(initialValue)
+    } catch (error) {
+      console.error('Error clearing localStorage:', error)
+    }
+  }
+
+  useEffect(() => {
+    const handleStorageChange = (e) => {
+      if (e.key === key && e.storageArea === window.localStorage) {
+        try {
+          const newValue = e.newValue ? JSON.parse(e.newValue) : initialValue
+          if (JSON.stringify(newValue) !== JSON.stringify(storedValue)) {
+            setStoredValue(newValue)
+          }
+        } catch (error) {
+          console.error(`Error parsing storage change for key "${key}":`, error)
+        }
+      }
+    }
+
+    window.addEventListener('storage', handleStorageChange)
+    return () => window.removeEventListener('storage', handleStorageChange)
+  }, [key, storedValue, initialValue])
+
+  return {
+    value: storedValue,
+    setValue,
+    removeValue,
+    clearAll,
+    hasValue: storedValue !== null && storedValue !== undefined
+  }
 }
 
-export default useLocalStorage;
+export default useLocalStorage

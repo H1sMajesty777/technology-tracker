@@ -1,182 +1,195 @@
-// src/App.jsx
-import { useState, useEffect } from 'react';
-import { ThemeProvider } from '@mui/material/styles';
-import CssBaseline from '@mui/material/CssBaseline';
-import Container from '@mui/material/Container';
-import Box from '@mui/material/Box';
-import Paper from '@mui/material/Paper';
-import Typography from '@mui/material/Typography';
-import Alert from '@mui/material/Alert';
-import Snackbar from '@mui/material/Snackbar';
-
-import theme from './theme';
-import Dashboard from './components/Dashboard';
-import TechnologyForm from './components/TechnologyForm';
-import DataImportExport from './components/DataImportExport';
-import UserProfile from './components/UserProfile';
-import ProductSearch from './components/ProductSearch';
-import useTechnologiesApi from './hooks/useTechnologiesApi';
+import { useState } from 'react'
+import './App.css'
+import Counter from './components/Counter'
+import RegistrationForm from './components/RegistrationForm'
+import ColorPicker from './components/ColorPicker'
+import UserList from './components/UserList'
+import ProductSearch from './components/ProductSearch'
+import PostList from './components/PostList'
+import SimpleTechCard from './components/TechnologyCard'
+import Dashboard from './components/Dashboard'
+import TechnologyForm from './components/TechnologyForm'
+import WorkingAccessibleForm from './components/WorkingAccessibleForm'
+import DataImportExport from './components/DataImportExport'
+import WindowSizeTracker from './components/WindowSizeTracker'
+import UserProfile from './components/UserProfile'
+import ContactForm from './components/ContactForm'
+import ProgressBar from './components/ProgressBar'
+import QuickActions from './components/QuickActions'
+import TechnologyCard from './components/TechnologyCard'
 
 function App() {
-  const [darkMode, setDarkMode] = useState(false);
-  const [notification, setNotification] = useState({ open: false, message: '', severity: 'info' });
-  const [showForm, setShowForm] = useState(false);
-  const [editingTech, setEditingTech] = useState(null);
-
-  const { technologies, loading, error, addTechnology, updateTechnology, deleteTechnology } = useTechnologiesApi();
-
-  const appTheme = createTheme({
-    ...theme,
-    palette: {
-      ...theme.palette,
-      mode: darkMode ? 'dark' : 'light',
+  const [technologies, setTechnologies] = useState([
+    { 
+      id: 1, 
+      title: 'React Components', 
+      description: 'Изучение базовых компонентов React', 
+      status: 'completed', 
+      category: 'frontend',
+      notes: 'Изучены основы JSX и компоненты'
     },
-  });
-
-  useEffect(() => {
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'dark') {
-      setDarkMode(true);
+    { 
+      id: 2, 
+      title: 'Node.js Basics', 
+      description: 'Основы серверного JavaScript', 
+      status: 'in-progress', 
+      category: 'backend',
+      notes: 'Работа с модулями и пакетами'
+    },
+    { 
+      id: 3, 
+      title: 'TypeScript', 
+      description: 'Типизированное надмножество JavaScript', 
+      status: 'not-started', 
+      category: 'language',
+      notes: ''
+    },
+    { 
+      id: 4, 
+      title: 'Material-UI', 
+      description: 'Библиотека компонентов для React', 
+      status: 'in-progress', 
+      category: 'ui-library',
+      notes: 'Изучаю Grid и Card компоненты'
     }
-  }, []);
+  ])
 
-  const toggleTheme = () => {
-    const newMode = !darkMode;
-    setDarkMode(newMode);
-    localStorage.setItem('theme', newMode ? 'dark' : 'light');
-    showNotification('Тема изменена', 'success');
-  };
-
-  const showNotification = (message, severity = 'info') => {
-    setNotification({ open: true, message, severity });
-  };
-
-  const handleCloseNotification = () => {
-    setNotification({ ...notification, open: false });
-  };
-
-  const handleAddTechnology = (techData) => {
-    addTechnology(techData);
-    setShowForm(false);
-    showNotification('Технология добавлена', 'success');
-  };
-
-  const handleUpdateTechnology = (techData) => {
-    updateTechnology(editingTech.id, techData);
-    setEditingTech(null);
-    showNotification('Технология обновлена', 'success');
-  };
-
-  const handleDeleteTechnology = (id) => {
-    deleteTechnology(id);
-    showNotification('Технология удалена', 'warning');
-  };
-
-  const handleEditTechnology = (tech) => {
-    setEditingTech(tech);
-    setShowForm(true);
-  };
-
-  if (loading) {
-    return (
-      <ThemeProvider theme={appTheme}>
-        <CssBaseline />
-        <Container sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh' }}>
-          <Typography>Загрузка...</Typography>
-        </Container>
-      </ThemeProvider>
-    );
+  const updateTechnologyStatus = (id, newStatus) => {
+    setTechnologies(prev => 
+      prev.map(tech => 
+        tech.id === id ? { ...tech, status: newStatus } : tech
+      )
+    )
   }
 
-  if (error) {
-    return (
-      <ThemeProvider theme={appTheme}>
-        <CssBaseline />
-        <Container sx={{ mt: 4 }}>
-          <Alert severity="error">{error}</Alert>
-        </Container>
-      </ThemeProvider>
-    );
+  const updateTechnologyNotes = (id, newNotes) => {
+    setTechnologies(prev => 
+      prev.map(tech => 
+        tech.id === id ? { ...tech, notes: newNotes } : tech
+      )
+    )
   }
+
+  const markAllCompleted = () => {
+    setTechnologies(prev => 
+      prev.map(tech => ({ ...tech, status: 'completed' }))
+    )
+  }
+
+  const resetAllStatuses = () => {
+    setTechnologies(prev => 
+      prev.map(tech => ({ ...tech, status: 'not-started' }))
+    )
+  }
+
+  const completedCount = technologies.filter(t => t.status === 'completed').length
+  const progress = technologies.length > 0 
+    ? Math.round((completedCount / technologies.length) * 100) 
+    : 0
 
   return (
-    <ThemeProvider theme={appTheme}>
-      <CssBaseline />
-      <Container maxWidth="xl" sx={{ py: 3 }}>
-        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 4 }}>
-          <Typography variant="h1" component="h1" sx={{ color: 'primary.main' }}>
-            🚀 Трекер изучения технологий
-          </Typography>
-          <Box sx={{ display: 'flex', gap: 2 }}>
-            <button onClick={toggleTheme} style={{ padding: '8px 16px', borderRadius: '4px', border: '1px solid #ccc' }}>
-              {darkMode ? '☀️ Светлая тема' : '🌙 Темная тема'}
-            </button>
-            <button onClick={() => setShowForm(true)} style={{ padding: '8px 16px', borderRadius: '4px', background: '#1976d2', color: 'white', border: 'none' }}>
-              ➕ Добавить технологию
-            </button>
-          </Box>
-        </Box>
+    <div className="App">
+      <header className="app-header">
+        <h1>🎓 Трекер изучения технологий</h1>
+        <div className="progress-container">
+          <ProgressBar 
+            progress={progress}
+            label="Общий прогресс"
+            color="#4CAF50"
+            height={20}
+            animated={true}
+          />
+          <p>{completedCount} из {technologies.length} технологий изучено</p>
+        </div>
+      </header>
 
-        {showForm && (
-          <Paper sx={{ p: 3, mb: 4 }}>
-            <Typography variant="h5" gutterBottom>
-              {editingTech ? 'Редактирование технологии' : 'Добавление новой технологии'}
-            </Typography>
-            <TechnologyForm
-              initialData={editingTech || {}}
-              onSave={editingTech ? handleUpdateTechnology : handleAddTechnology}
-              onCancel={() => {
-                setShowForm(false);
-                setEditingTech(null);
-              }}
-            />
-          </Paper>
-        )}
+      <main className="app-main">
+        <div className="components-grid">
+          <section className="component-section">
+            <h2>📊 Панель управления</h2>
+            <Dashboard technologies={technologies} />
+          </section>
 
-        <Dashboard 
-          technologies={technologies}
-          onEdit={handleEditTechnology}
-          onDelete={handleDeleteTechnology}
-        />
+          <section className="component-section">
+            <h2>🧩 Базовые компоненты</h2>
+            <div className="basic-components">
+              <Counter />
+              <ColorPicker />
+              <WindowSizeTracker />
+            </div>
+          </section>
 
-        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: 3, mt: 4 }}>
-          <Paper sx={{ p: 3 }}>
-            <Typography variant="h5" gutterBottom>
-              📊 Импорт/Экспорт данных
-            </Typography>
+          <section className="component-section">
+            <h2>📝 Формы</h2>
+            <div className="forms-grid">
+              <RegistrationForm />
+              <ContactForm />
+              <TechnologyForm 
+                onSave={(data) => console.log('Сохранена технология:', data)}
+                onCancel={() => console.log('Отмена')}
+              />
+              <WorkingAccessibleForm />
+            </div>
+          </section>
+
+          <section className="component-section">
+            <h2>🔗 Работа с API</h2>
+            <div className="api-components">
+              <UserList />
+              <ProductSearch />
+              <PostList />
+              <UserProfile />
+            </div>
+          </section>
+
+          <section className="component-section">
+            <h2>🔄 Импорт/Экспорт</h2>
             <DataImportExport />
-          </Paper>
+          </section>
 
-          <Paper sx={{ p: 3 }}>
-            <Typography variant="h5" gutterBottom>
-              👤 Профиль пользователя
-            </Typography>
-            <UserProfile />
-          </Paper>
-        </Box>
+          <section className="component-section">
+            <h2>🚀 Быстрые действия</h2>
+            <QuickActions 
+              onMarkAllCompleted={markAllCompleted}
+              onResetAll={resetAllStatuses}
+              technologies={technologies}
+            />
+          </section>
 
-        <Paper sx={{ p: 3, mt: 4 }}>
-          <Typography variant="h5" gutterBottom>
-            🔍 Поиск продуктов
-          </Typography>
-          <ProductSearch />
-        </Paper>
+          <section className="component-section">
+            <h2>💻 Технологии</h2>
+            <div className="technologies-list">
+              {technologies.map(tech => (
+                <SimpleTechCard 
+                  key={tech.id}
+                  technology={tech}
+                  onStatusChange={updateTechnologyStatus}
+                />
+              ))}
+            </div>
+          </section>
 
-        <Snackbar
-          open={notification.open}
-          autoHideDuration={3000}
-          onClose={handleCloseNotification}
-          anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
-        >
-          <Alert onClose={handleCloseNotification} severity={notification.severity} variant="filled">
-            {notification.message}
-          </Alert>
-        </Snackbar>
-      </Container>
-    </ThemeProvider>
-  );
+          <section className="component-section">
+            <h2>📋 Карточки технологий</h2>
+            <div className="technology-cards-grid">
+              {technologies.map(tech => (
+                <TechnologyCard 
+                  key={tech.id}
+                  tech={tech}
+                  onUpdateNotes={updateTechnologyNotes}
+                />
+              ))}
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer className="app-footer">
+        <p>Итоговая контрольная работа по курсу "Фронтенд и бэкенд разработка"</p>
+        <p>Семестр 1, 2025/2026 учебный год</p>
+      </footer>
+    </div>
+  )
 }
 
-export default App;
-
-import { createTheme } from '@mui/material/styles';
+export default App
